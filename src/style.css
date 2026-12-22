@@ -656,3 +656,60 @@ main{width:100%;max-width:1120px;margin-inline:auto}
     min-height:46px!important;
   }
 }
+
+
+/* Dedicated full-screen post composer: keep Publish visible on small screens. */
+.create-listing-shade{
+  z-index:2500!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  padding:0!important;
+  background:rgba(17,43,62,.58)!important;
+}
+.create-listing-sheet{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100vh!important;
+  height:100svh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:calc(24px + env(safe-area-inset-top)) 20px calc(8px + env(safe-area-inset-bottom))!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+}
+.create-listing-sheet .close{
+  position:fixed!important;
+  top:calc(14px + env(safe-area-inset-top))!important;
+  right:16px!important;
+  z-index:5!important;
+}
+.create-listing-sheet>.eyebrow{margin-top:8px}
+.create-listing-sheet>h2{padding-right:42px;margin:10px 0 12px!important}
+.create-listing-sheet>form{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding-bottom:4px!important;
+}
+.create-listing-sheet>form>.register-submit{
+  position:sticky!important;
+  bottom:0!important;
+  flex:0 0 auto!important;
+  min-height:52px!important;
+  margin-top:auto!important;
+  margin-bottom:0!important;
+  padding:14px 16px!important;
+  background:#1978c8!important;
+  color:#fff!important;
+  box-shadow:0 -8px 18px rgba(255,255,255,.96)!important;
+  z-index:4!important;
+}
