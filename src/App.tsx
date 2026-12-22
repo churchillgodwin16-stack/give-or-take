@@ -35,7 +35,45 @@ export default function App(){
  const [ownerProfiles,setOwnerProfiles]=useState<Record<string,any>>({}),[publicProfileId,setPublicProfileId]=useState<string|null>(null),[publicProfilePosts,setPublicProfilePosts]=useState<any[]>([]),[publicProfilePostsLoading,setPublicProfilePostsLoading]=useState(false),[postMenu,setPostMenu]=useState<string|null>(null),[editingListing,setEditingListing]=useState<Listing|null>(null),[phoneNumber,setPhoneNumber]=useState(''),[whatsappNumber,setWhatsappNumber]=useState(''),[showPhone,setShowPhone]=useState(false),[showWhatsapp,setShowWhatsapp]=useState(false),[avatarUrl,setAvatarUrl]=useState('');
  const [cameraOpen,setCameraOpen]=useState(false),[cameraStream,setCameraStream]=useState<MediaStream|null>(null),[cameraBusy,setCameraBusy]=useState(false);const cameraVideoRef=useRef<HTMLVideoElement|null>(null);const [chatBlocked,setChatBlocked]=useState(false),[blockedByOther,setBlockedByOther]=useState(false),[blockBusy,setBlockBusy]=useState(false),[legalPage,setLegalPage]=useState<'about'|'terms'|'privacy'|'rules'|null>(null),[consentOpen,setConsentOpen]=useState(()=>localStorage.getItem('got_legal_ack_v1')!=='accepted');
   const nearestSearch=/\b(nearest|near me|closest|nearby)\b/i.test(q);const distanceKm=(lat:number,lon:number,p:any)=>{if(typeof p.latitude!=='number'||typeof p.longitude!=='number')return null;const rad=(v:number)=>v*Math.PI/180;const dLat=rad(p.latitude-lat),dLon=rad(p.longitude-lon),a=Math.sin(dLat/2)**2+Math.cos(rad(lat))*Math.cos(rad(p.latitude))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));};const searchWords=q.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!['nearest','near','me','closest','nearby','find','looking','for','the','in','around','search'].includes(w));
-  const memberMatches=useMemo(()=>{if(!q.trim())return [];const matches=memberProfiles.filter(p=>{const identity=[...(p.roles||[]),p.offer_summary||''].join(' ').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');const identityWords=identity.split(/[^a-z0-9]+/).filter(Boolean);return searchWords.every(w=>identityWords.some(v=>v.includes(w)||w.includes(v)))&&(tab!=='mytown'||(selectedTown&&String(p.town||'').trim().toLowerCase()===selectedTown.trim().toLowerCase()));});if(nearestSearch&&searchLocation)return matches.sort((a,b)=>(distanceKm(searchLocation.latitude,searchLocation.longitude,a)??Infinity)-(distanceKm(searchLocation.latitude,searchLocation.longitude,b)??Infinity));return matches;},[memberProfiles,q,tab,selectedTown,searchLocation,nearestSearch]);const visible=useMemo(()=>items.filter(p=>(mode==='all'||p.listing_type===mode)&&(tab!=='mytown'||(selectedTown&&p.town.trim().toLowerCase()===selectedTown.trim().toLowerCase()))),[items,mode,tab,selectedTown]);
+  const memberMatches=useMemo(()=>{if(!q.trim())return [];const matches=memberProfiles.filter(p=>{const identity=[...(p.roles||[]),p.offer_summary||''].join(' ').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');const identityWords=identity.split(/[^a-z0-9]+/).filter(Boolean);return searchWords.every(w=>identityWords.some(v=>v.includes(w)||w.includes(v)))&&(tab!=='mytown'||(selectedTown&&String(p.town||'').trim().toLowerCase()===selectedTown.trim().toLowerCase()));});if(nearestSearch&&searchLocation)return matches.sort((a,b)=>(distanceKm(searchLocation.latitude,searchLocation.longitude,a)??Infinity)-(distanceKm(searchLocation.latitude,searchLocation.longitude,b)??Infinity));return matches;},[memberProfiles,q,tab,selectedTown,searchLocation,nearestSearch]);const visible=useMemo(()=>{
+  const candidates=items.filter(p=>(mode==='all'||p.listing_type===mode)&&(tab!=='mytown'||(selectedTown&&p.town.trim().toLowerCase()===selectedTown.trim().toLowerCase())));
+  const now=Date.now();
+  const homeTown=String(profile?.town||town||'').trim().toLowerCase();
+  const scored=candidates.map(p=>{
+    const stamp=Date.parse(p.created_at||'');
+    const ageDays=Number.isFinite(stamp)?Math.max(0,(now-stamp)/86400000):3650;
+    // Fresh posts lead, while older genuine posts gradually lose priority rather than disappearing.
+    const freshness=70*Math.exp(-ageDays/21);
+    const local=homeTown&&String(p.town||'').trim().toLowerCase()===homeTown?12:0;
+    const realPost=p.owner_user_id?8:0;
+    return {post:p,base:freshness+local+realPost,stamp:Number.isFinite(stamp)?stamp:0};
+  }).sort((a,b)=>b.base-a.base||b.stamp-a.stamp);
+  // Greedy re-ranking keeps owners and categories from monopolising consecutive places.
+  const result:Listing[]=[];
+  const remaining=[...scored];
+  const ownerShown=new Map<string,number>();
+  const categoryShown=new Map<string,number>();
+  let lastCategory='',lastType='';
+  while(remaining.length){
+    let bestIndex=0,bestScore=-Infinity;
+    for(let i=0;i<remaining.length;i++){
+      const item=remaining[i],p=item.post;
+      const ownerCount=p.owner_user_id?(ownerShown.get(p.owner_user_id)||0):0;
+      const categoryCount=categoryShown.get(p.category)||0;
+      const repeatedCategory=p.category===lastCategory?7:0;
+      const repeatedType=p.listing_type===lastType?2:0;
+      const fairnessPenalty=ownerCount*18+categoryCount*0.35;
+      const score=item.base-fairnessPenalty-repeatedCategory-repeatedType;
+      if(score>bestScore){bestScore=score;bestIndex=i;}
+    }
+    const chosen=remaining.splice(bestIndex,1)[0].post;
+    result.push(chosen);
+    if(chosen.owner_user_id)ownerShown.set(chosen.owner_user_id,(ownerShown.get(chosen.owner_user_id)||0)+1);
+    categoryShown.set(chosen.category,(categoryShown.get(chosen.category)||0)+1);
+    lastCategory=chosen.category;lastType=chosen.listing_type;
+  }
+  return result;
+},[items,mode,tab,selectedTown,profile?.town,town]);
   const searchTerms=useMemo(()=>{const base=['POP installer','POP ceiling installer','plasterer','electrician','plumber','carpenter','painter','tiler','welder','bricklayer','mason','roofer','AC technician','refrigerator repairer','generator mechanic','solar installer','interior decorator','exterior decorator','cleaner','tailor','fashion designer','barber','hairdresser','mechanic','driver','security guard','cook','caterer','photographer','graphic designer','web developer','phone repairer','computer technician','farm worker','sales assistant','teacher','tutor','nurse','caregiver','accountant','lawyer','architect','engineer','jobs','apprenticeship','training','business partner',...categories.map(c=>c[1]),...roles,...memberProfiles.flatMap(p=>[...(p.roles||[]),p.offer_summary||''])];return [...new Set(base.filter(Boolean))];},[memberProfiles]);
  const suggestions=useMemo(()=>{const term=q.trim().toLowerCase();if(!term)return [];return searchTerms.filter(value=>value.toLowerCase().includes(term)||term.split(' ').some(word=>word.length>1&&value.toLowerCase().includes(word))).slice(0,7);},[q,searchTerms]);
  async function submitSearch(e?:FormEvent){if(e)e.preventDefault();setSearchFocused(false);setTab('explore');setMode('all');if(/\\b(nearest|near me|closest|nearby)\\b/i.test(q)){if(!navigator.geolocation){setNotice('Location is not available in this browser. You can still search by town.');return;}navigator.geolocation.getCurrentPosition(pos=>setSearchLocation({latitude:pos.coords.latitude,longitude:pos.coords.longitude}),()=>setNotice('Location permission was not granted. You can still search by town.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}}
