@@ -591,3 +591,68 @@ main{width:100%;max-width:1120px;margin-inline:auto}
     min-height:48px!important;
   }
 }
+
+
+/* Keep the message composer visible above Safari's browser controls and app navigation. */
+@media(max-width:700px){
+  .shade:has(.message-sheet){
+    position:fixed!important;
+    z-index:3000!important;
+    inset:0!important;
+    width:100%!important;
+    height:100vh!important;
+    height:100svh!important;
+    height:100dvh!important;
+    min-height:0!important;
+    padding:0!important;
+    display:flex!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    overflow:hidden!important;
+  }
+  .shade:has(.message-sheet) .message-sheet{
+    box-sizing:border-box!important;
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:calc(54px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))!important;
+    border-radius:0!important;
+    overflow:hidden!important;
+  }
+  .shade:has(.message-sheet) .message-sheet .chat-history{
+    flex:1 1 0!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:10px 0!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  .shade:has(.message-sheet) .message-sheet .send-row{
+    position:relative!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:54px!important;
+    margin:0!important;
+    padding:8px 0 0!important;
+    background:#fff!important;
+    z-index:20!important;
+  }
+  .shade:has(.message-sheet) .message-sheet .send-row input{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    min-height:46px!important;
+    font-size:16px!important;
+  }
+  .shade:has(.message-sheet) .message-sheet .send-row button{
+    flex:0 0 48px!important;
+    width:48px!important;
+    min-height:46px!important;
+  }
+}
