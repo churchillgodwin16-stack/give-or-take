@@ -740,3 +740,8 @@ main{width:100%;max-width:1120px;margin-inline:auto}
   margin:18px 0 0!important;
   flex:0 0 auto!important;
 }
+
+/* Keep the post-detail action above the fixed mobile navigation. */
+.shade:has(> .detail){z-index:1700!important}
+.detail{max-height:calc(100dvh - 24px)!important;padding-bottom:calc(26px + env(safe-area-inset-bottom))!important}
+.detail .post-owner .bluebutton{position:sticky;bottom:8px;z-index:3;box-shadow:0 4px 14px rgba(25,120,200,.22)}
