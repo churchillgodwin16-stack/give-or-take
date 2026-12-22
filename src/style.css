@@ -713,3 +713,30 @@ main{width:100%;max-width:1120px;margin-inline:auto}
   box-shadow:0 -8px 18px rgba(255,255,255,.96)!important;
   z-index:4!important;
 }
+
+
+/* Keep confirmation dialogs and their Okay action comfortably above phone browser controls. */
+.notice-shade{
+  z-index:4000!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:24px 16px calc(42px + env(safe-area-inset-bottom))!important;
+}
+.notice-sheet{
+  box-sizing:border-box!important;
+  width:min(100%,470px)!important;
+  max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;
+  padding:30px 22px 24px!important;
+  border-radius:20px!important;
+}
+.notice-sheet>h2{padding-right:38px!important}
+.notice-sheet>p{margin:10px 0 18px!important}
+.notice-sheet .notice-okay{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:50px!important;
+  margin:18px 0 0!important;
+  flex:0 0 auto!important;
+}
