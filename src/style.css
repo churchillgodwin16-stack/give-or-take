@@ -491,14 +491,14 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .detail-photo-open img{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:10px}
 
 /* Always-available navigation and simple legal/help surfaces */
-.bottom{z-index:1300}
+.bottom{z-index:1600}
 .legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:12px 14px 100px;color:#607b8d;font-size:12px}
 .legal-links button,.inline-legal{border:0;background:transparent;color:#176fc0;font:inherit;font-weight:700;text-decoration:underline;padding:3px}
 .chat-heading{position:relative}
 .chat-block-action{flex:none;border:1px solid #d6e3eb;border-radius:8px;background:#f7fafc;color:#315a73;padding:8px 10px;font-size:11px;font-weight:800}
 .chat-block-action:disabled{opacity:.55}
 .blocked-note{margin:8px 0;padding:10px 12px;border-radius:9px;background:#fff5ed;color:#8a4d1e;font-size:12px;line-height:1.45}
-.legal-shade{z-index:1800}
+.legal-shade{z-index:1500}
 .legal-sheet{max-height:86dvh;overflow-y:auto;line-height:1.6}
 .legal-sheet h2{margin:6px 0 14px}
 .legal-sheet p{font-size:13px;line-height:1.65;color:#405e72;margin:0 0 12px}
