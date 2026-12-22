@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { MessageCircle, Search, MapPin, Compass, Plus, UserRound, X, ArrowUpRight, Send, LogOut, LoaderCircle, Play, Share2, MoreVertical, Pencil, Trash2, Phone, MessageCircleMore, Camera } from 'lucide-react';
+import { MessageCircle, Search, MapPin, Compass, Plus, UserRound, X, ArrowUpRight, Send, LogOut, LoaderCircle, Play, Share2, MoreVertical, Pencil, Trash2, Phone, MessageCircleMore, Camera, Crown, BadgeCheck, BarChart3, LockKeyhole } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AccountServices from './AccountServices';
 import './account-services.css';
