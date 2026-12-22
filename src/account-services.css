@@ -4,3 +4,16 @@
 .verified-inline{display:inline-block;vertical-align:-2px;margin-left:4px;color:#1689c5;fill:#eaf6ff}
 
 .ac-promoted-tag{display:inline-flex;width:max-content;align-items:center;border-radius:30px;background:#fff2dc;color:#966719;padding:5px 9px;margin-bottom:7px;font-size:9px;font-weight:800;letter-spacing:.25px}
+
+.brand-verified{display:inline-flex;align-items:center;gap:4px;margin-top:3px;color:#1682b8;font-size:9px;font-weight:800;letter-spacing:.2px}
+.official-post-label{display:flex;align-items:center;gap:5px;width:max-content;margin:0 0 8px;color:#1477a8;font-size:11px;font-weight:900}
+.official-post-label svg{color:#1689c5;fill:#eaf6ff}
+.official-post-label small{color:#658093;font-size:9px;font-weight:700}
+.official-compose-note{display:flex;align-items:center;gap:8px;padding:11px 12px;border:1px solid #cfe7f4;border-radius:10px;background:#f0f8fc;color:#246b91;font-size:12px;line-height:1.4;font-weight:700}
+.official-compose-note svg{flex:none;color:#1689c5}
+.legal-links .contact-us-link{display:inline-flex;align-items:center;gap:6px;color:#176fa6;font-weight:800}
+.contact-sheet>p{font-size:12px;line-height:1.55;color:#607b8e}
+.contact-sheet .form-label{display:grid;gap:6px}
+.support-whatsapp{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border:1px solid #d5e8dc;border-radius:10px;background:#f2faf5;color:#18804d;text-decoration:none;font-size:12px;font-weight:800}
+.ac-support-message{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:#35566c;font-size:12px;line-height:1.55}
+.ac-admin-actions a.ac-small-button{display:inline-flex;align-items:center;text-decoration:none}
