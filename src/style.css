@@ -313,3 +313,9 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .search-suggestions button span{flex:1;min-width:0}
 .search-suggestions button:active,.search-suggestions button:hover{background:#eef7fc}
 @media(max-width:420px){.search-wrap .search{gap:6px;padding:0 8px}.search-wrap .search .search-submit{padding:0 9px}.search-wrap .search .search-submit span{display:inline}.search-hint{font-size:10px}}
+
+.location-setting{margin:14px 0;padding:12px;border:1px solid #d8e8f2;border-radius:11px;background:#f3f9fd}
+.location-setting b{display:block;color:#244b66;font-size:13px}
+.location-setting p{margin:5px 0 9px;color:#617d90;font-size:12px;line-height:1.45}
+.location-setting button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid #b9d6e8;border-radius:9px;background:#fff;color:#176fc0;font-size:12px;font-weight:700}
+.distance-note{display:flex;align-items:center;gap:5px;margin-top:5px;color:#16834f;font-size:12px;font-weight:700}
