@@ -100,7 +100,7 @@ function PremiumPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|null;
     {subscription?.status==='pending_payment'&&settings?.payment_collection_enabled&&<div className="ac-panel">
       <h2><Banknote/> Pay Linkshop for Area Connect</h2>
       <p>Area Connect is operated by Linkshop. Transfer the exact amount to the Linkshop account shown below; your bank may display Linkshop as the recipient. Area Connect will review the transfer before activating Premium.</p>
-      <div className="ac-account-details"><small>{settings.provider_name} · {settings.bank_name}</small><b>{settings.account_name}</b><strong>{settings.account_number}</strong><p>{settings.payment_instructions}</p></div>
+      <div className="ac-account-details"><small>{settings.bank_name||settings.provider_name}</small><b>{settings.account_name}</b><strong>{settings.account_number}</strong><p>{settings.payment_instructions}</p></div>
       <form className="ac-form" onSubmit={submitTransfer}>
         <label>Account holder / sender name<input required value={sender} onChange={e=>setSender(e.target.value)} placeholder="Name used for the transfer"/></label>
         <label>Transfer reference<input required value={reference} onChange={e=>setReference(e.target.value)} placeholder="Bank transaction reference"/></label>
