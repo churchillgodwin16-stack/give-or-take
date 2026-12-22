@@ -491,7 +491,7 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .detail-photo-open img{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:10px}
 
 /* Always-available navigation and simple legal/help surfaces */
-.bottom{z-index:160}
+.bottom{z-index:1300}
 .legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:12px 14px 100px;color:#607b8d;font-size:12px}
 .legal-links button,.inline-legal{border:0;background:transparent;color:#176fc0;font:inherit;font-weight:700;text-decoration:underline;padding:3px}
 .chat-heading{position:relative}
