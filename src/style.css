@@ -319,3 +319,25 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .location-setting p{margin:5px 0 9px;color:#617d90;font-size:12px;line-height:1.45}
 .location-setting button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid #b9d6e8;border-radius:9px;background:#fff;color:#176fc0;font-size:12px;font-weight:700}
 .distance-note{display:flex;align-items:center;gap:5px;margin-top:5px;color:#16834f;font-size:12px;font-weight:700}
+
+
+/* Compact, uncluttered explore header */
+.choices{align-items:center;gap:8px;margin:8px auto 10px}
+.choice{min-height:38px;padding:8px 12px;justify-content:center;gap:0;border-radius:9px}
+.choice strong{font-size:13px;line-height:1.1;letter-spacing:.35px}
+.choices .rule{height:22px;flex:none}
+.search-wrap{margin:0 auto;max-width:760px}
+.search-wrap .search{min-height:42px;height:42px;padding:0 9px;gap:7px;border-radius:10px}
+.search-wrap .search input{font-size:14px}
+.search-wrap .search .search-submit{width:34px;min-width:34px;height:32px;min-height:32px;padding:0;border-radius:8px}
+.search-wrap .search .search-submit svg{width:17px;height:17px}
+.search-hint{display:none}
+.explore-head{margin:13px 0 10px}
+.explore-head h1{margin:0;font-size:21px;line-height:1.2}
+.explore-head p{margin:4px 0 0;font-size:12px}
+@media(max-width:420px){
+ .choices{gap:7px;margin:7px auto 9px}
+ .choice{min-height:36px;padding:7px 9px}
+ .search-wrap .search{min-height:40px;height:40px}
+ .explore-head{margin-top:11px}
+}
