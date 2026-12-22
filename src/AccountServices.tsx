@@ -30,6 +30,7 @@ function PremiumPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|null;
   const [sender,setSender]=useState(''),[reference,setReference]=useState(''),[note,setNote]=useState(''),[proof,setProof]=useState<File|null>(null);
   const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
   const amount=subscription?.status==='pending_payment'?subscription.amount_ngn:(period==='annual'?plan.annual_price_ngn:plan.monthly_price_ngn);
+  const subscriptionActive=subscription?.status==='active'&&(!subscription.ends_at||Date.parse(subscription.ends_at)>Date.now());
   async function load(){
     setLoading(true);
     const [p,s]=await Promise.all([
