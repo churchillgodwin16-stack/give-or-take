@@ -745,3 +745,10 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .shade:has(> .detail){z-index:1700!important}
 .detail{max-height:calc(100dvh - 24px)!important;padding-bottom:calc(26px + env(safe-area-inset-bottom))!important}
 .detail .post-owner .bluebutton{position:sticky;bottom:8px;z-index:3;box-shadow:0 4px 14px rgba(25,120,200,.22)}
+
+/* Area Connect identity: rainbow community ring with a central location pin. */
+.area-logo{width:54px;height:48px;flex:none;display:grid;place-items:center;background:#fff;border:1px solid #dcebf5;border-radius:15px;box-shadow:0 4px 13px #477fa11a;padding:3px}
+.area-logo svg{display:block;width:48px;height:48px}
+.area-brandname{font-size:22px!important;line-height:1.05;letter-spacing:-.65px;color:#173e59;font-weight:900;white-space:nowrap}
+.brand{gap:9px!important}
+@media(max-width:380px){.area-brandname{font-size:19px!important}.area-logo{width:47px;height:44px}.area-logo svg{width:43px;height:43px}}
