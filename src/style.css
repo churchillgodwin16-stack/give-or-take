@@ -159,3 +159,10 @@ body,#root,.app{width:100%;max-width:100%;overflow-x:clip}
 .camera-cancel{margin-top:10px;border:0;background:transparent;color:#58748a;padding:10px 18px;font-weight:700}
 
 .selfie-note{font-size:12px;line-height:1.5;color:#648096;background:#f1f7fb;padding:10px 12px;border-radius:10px}
+
+
+/* Remove the added header selfie shortcut; guide members clearly during camera capture */
+.selfie-guidance{margin:10px 0 14px!important;padding:12px 13px;border-radius:12px;background:#eef7fc;color:#244e68!important;text-align:left;font-size:13px!important;line-height:1.55!important}
+.selfie-camera-frame{position:relative;width:100%;max-width:340px;margin:12px auto 14px;overflow:hidden;border-radius:16px;background:#132b3b;aspect-ratio:3/4}
+.selfie-camera-frame video{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:0}
+.selfie-face-guide{position:absolute;left:50%;top:48%;width:62%;height:73%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.9);border-radius:48% 48% 44% 44%;box-shadow:0 0 0 999px rgba(6,20,30,.18);pointer-events:none}
