@@ -127,3 +127,14 @@ main{padding-top:22px}
 .contact-toggle{display:flex;align-items:center;gap:9px;margin:12px 0;color:#36566c;font-size:12px;font-weight:600}
 .contact-toggle input{width:17px;height:17px;accent-color:#1978c8}
 .detail-share{margin:12px 0}
+
+/* iPhone Safari stability: prevent focus zoom and sideways page movement */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,#root,.app{width:100%;max-width:100%;overflow-x:clip}
+@media(max-width:767px){
+ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.town-search input,.send-row input{font-size:16px!important;line-height:1.35}
+ .shade{width:100%;max-width:100%;overflow-x:hidden}
+ .sheet{width:min(100%,470px);max-width:100%;min-width:0}
+ .register-sheet{max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
