@@ -1,2 +1,2 @@
-# give-or-take
-A universal platform to offer and discover jobs, people, skills, services, products, resources, projects and opportunities. Connect. Share. Find more.
+# Area Connect
+A community connection platform where people can offer what they have, find what they need, discover local opportunities, and connect through GIVE and TAKE.
