@@ -98,7 +98,7 @@ function PremiumPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|null;
       {!settings?.payment_collection_enabled&&<p className="ac-muted">Direct payment collection is not active yet. No charge will be made.</p>}
     </div>
     {subscription?.status==='pending_payment'&&settings?.payment_collection_enabled&&<div className="ac-panel">
-      <h2><Banknote/> Pay directly to Area Connect</h2>
+      <h2><Banknote/> Pay Linkshop for Area Connect</h2>
       <p>Transfer the exact amount to the business account below. Area Connect will review your transfer before activating Premium.</p>
       <div className="ac-account-details"><small>{settings.provider_name} · {settings.bank_name}</small><b>{settings.account_name}</b><strong>{settings.account_number}</strong><p>{settings.payment_instructions}</p></div>
       <form className="ac-form" onSubmit={submitTransfer}>
@@ -213,7 +213,7 @@ function VisibilityPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|nu
 }
 
 function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:boolean;onBack:()=>void;onNotice:(s:string)=>void}) {
-  const [tab,setTab]=useState<'overview'|'payments'|'verification'|'plans'|'account'>('overview');
+  const [tab,setTab]=useState<'overview'|'payments'|'subscriptions'|'verification'|'plans'|'account'>('overview');
   const [settings,setSettings]=useState<any>({provider_name:'OPay',bank_name:'',account_name:'',account_number:'',payment_instructions:'',payment_collection_enabled:false});
   const [monthly,setMonthly]=useState('2500'),[annual,setAnnual]=useState('25000');
   const [payments,setPayments]=useState<any[]>([]),[apps,setApps]=useState<any[]>([]),[subs,setSubs]=useState<any[]>([]),[documents,setDocuments]=useState<any[]>([]);
@@ -257,7 +257,7 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
     setBusy(false);if(error)onNotice(error.message);else onNotice('Premium prices updated.');await load();
   }
   async function reviewPayment(id:string,decision:'confirmed'|'rejected'){
-    const note=decision==='confirmed'?'Payment checked and confirmed in the Area Connect business account.':'Payment could not be verified.';
+    const note=decision==='confirmed'?'Payment checked and confirmed in the Linkshop business account for Area Connect.':'Payment could not be verified.';
     setBusy(true);const {error}=await supabase.rpc('review_area_connect_payment',{p_payment_id:id,p_decision:decision,p_admin_note:note});
     setBusy(false);if(error)onNotice(error.message);else{onNotice(decision==='confirmed'?'Payment confirmed and Premium activated.':'Payment rejected.');await load();}
   }
@@ -274,7 +274,7 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
   if(!user)return <section className="ac-page"><PageHead eyebrow="OWNER ACCESS" title="Owner dashboard" description="Private platform management." onBack={onBack}/><LoginPrompt onNeedLogin={()=>onNotice('Sign in with the registered owner email to continue.')}/></section>;
   if(!isOwner)return <section className="ac-page"><PageHead eyebrow="RESTRICTED AREA" title="Owner dashboard" description="This area is available only to the authorized Area Connect owner account." onBack={onBack}/><div className="ac-panel"><LockKeyhole/><h2>Owner access only</h2><p>Sign in using the verified email authorized for platform ownership. No other member can open this dashboard.</p></div></section>;
   return <section className="ac-page ac-owner-page">
-    <PageHead eyebrow="RAKUNET · AREA CONNECT" title="Owner dashboard" description="Manage membership, direct payments, verification and professional visibility." onBack={onBack}/>
+    <PageHead eyebrow="LINKSHOP · AREA CONNECT" title="Owner dashboard" description="Manage membership, direct payments, verification and professional visibility." onBack={onBack}/>
     <div className="ac-owner-tabs">{(['overview','payments','subscriptions','verification','plans','account'] as const).map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t==='account'?'Business account':statusLabel(t)}</button>)}</div>
     {tab==='overview'&&<><div className="ac-stats-grid ac-admin-stats">
       <div><BriefcaseBusiness/><b>{counts.members}</b><small>Members</small></div><div><Crown/><b>{counts.active}</b><small>Active Premium</small></div><div><Banknote/><b>{counts.pending}</b><small>Payments to review</small></div><div><BadgeCheck/><b>{counts.verified}</b><small>Verified members</small></div>
@@ -283,10 +283,10 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
     {tab==='subscriptions'&&<div className="ac-panel"><h2>Member subscriptions</h2>{subs.length?subs.map(s=><div className="ac-admin-item" key={s.id}><div><b>{s.plan_code.toUpperCase()} · {s.billing_period} · {money(s.amount_ngn)}</b><small>{dateLabel(s.created_at)} · Member ID: {s.user_id}</small><small>{s.starts_at?'Started '+dateLabel(s.starts_at):'Not activated'}{s.ends_at?' · Ends '+dateLabel(s.ends_at):''}</small></div><span className={'ac-status '+s.status}>{s.status==='active'&&s.ends_at&&Date.parse(s.ends_at)<=Date.now()?'Expired':statusLabel(s.status)}</span>{s.status==='active'&&<div className="ac-admin-actions"><button disabled={busy} onClick={()=>setSubscriptionStatus(s.id,'expired')}>End subscription</button><button disabled={busy} onClick={()=>setSubscriptionStatus(s.id,'cancelled')}>Cancel now</button></div>}</div>):<p className="ac-muted">No subscription records yet.</p>}</div>}
     {tab==='verification'&&<div className="ac-panel"><h2>Verification applications</h2>{apps.length?apps.map(a=><div className="ac-admin-item" key={a.id}><div><b>{statusLabel(a.verification_type)} · {a.legal_name}</b><small>{a.public_business_name||'Individual applicant'} · {dateLabel(a.submitted_at)}</small><small>Member ID: {a.user_id}</small></div><span className={'ac-status '+a.status}>{statusLabel(a.status)}</span>{documents.filter(d=>d.application_id===a.id).map(d=><button className="ac-small-button" key={d.id} onClick={()=>openEvidence(d.storage_path)}><FileImage size={14}/> View evidence</button>)}{a.status==='pending'||a.status==='under_review'||a.status==='needs_information'?<div className="ac-admin-actions"><button disabled={busy} onClick={()=>reviewVerification(a.id,'approved')}>Approve & badge</button><button disabled={busy} onClick={()=>reviewVerification(a.id,'needs_information')}>Request info</button><button disabled={busy} onClick={()=>reviewVerification(a.id,'rejected')}>Reject</button></div>:null}</div>):<p className="ac-muted">No verification applications yet.</p>}</div>}
     {tab==='plans'&&<div className="ac-panel"><h2>Premium plan settings</h2><p>Initial agreed package: eight promotional posts each month. Changes here affect future subscription requests.</p><form className="ac-form" onSubmit={savePrices}><label>Monthly price (₦)<input type="number" min="0" step="100" required value={monthly} onChange={e=>setMonthly(e.target.value)}/></label><label>Annual price (₦)<input type="number" min="0" step="100" required value={annual} onChange={e=>setAnnual(e.target.value)}/></label><div className="ac-fixed-benefit"><CalendarDays/> 8 professional promotional posts per month</div><button className="ac-primary" disabled={busy}>Save Premium prices</button></form></div>}
-    {tab==='account'&&<div className="ac-panel"><h2>Area Connect business account</h2><p>Use the dedicated Area Connect account opened with its CAC documents. Members transfer directly to this account; you confirm each payment here. No payment gateway is connected.</p><form className="ac-form" onSubmit={saveAccount}>
+    {tab==='account'&&<div className="ac-panel"><h2>Linkshop business account for Area Connect</h2><p>Use your existing Linkshop business account to receive Area Connect subscription payments. The bank recipient must match the official Linkshop account name. Members will see that they are paying Linkshop for an Area Connect service. You confirm each transfer here. No payment gateway is connected.</p><form className="ac-form" onSubmit={saveAccount}>
       <label>Account provider<select value={settings.provider_name||'OPay'} onChange={e=>setSettings({...settings,provider_name:e.target.value})}><option value="OPay">OPay</option><option value="MoneyPoint">MoneyPoint</option></select></label>
       <label>Bank name<input required value={settings.bank_name||''} onChange={e=>setSettings({...settings,bank_name:e.target.value})} placeholder="Bank / provider name"/></label>
-      <label>Account name<input required value={settings.account_name||''} onChange={e=>setSettings({...settings,account_name:e.target.value})} placeholder="Area Connect business account name"/></label>
+      <label>Account name<input required value={settings.account_name||''} onChange={e=>setSettings({...settings,account_name:e.target.value})} placeholder="Exact Linkshop account holder name"/></label>
       <label>Account number<input required inputMode="numeric" maxLength={10} value={settings.account_number||''} onChange={e=>setSettings({...settings,account_number:e.target.value.replace(/\D/g,'')})} placeholder="10-digit account number"/></label>
       <label>Payment instructions<textarea rows={3} value={settings.payment_instructions||''} onChange={e=>setSettings({...settings,payment_instructions:e.target.value})} placeholder="Instructions shown to members"/></label>
       <label className="ac-toggle"><input type="checkbox" checked={!!settings.payment_collection_enabled} onChange={e=>setSettings({...settings,payment_collection_enabled:e.target.checked})}/> Enable direct payments for members</label>
