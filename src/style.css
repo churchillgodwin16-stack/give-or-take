@@ -207,3 +207,95 @@ body,#root,.app{width:100%;max-width:100%;overflow-x:clip}
 .public-profile-sheet h3 span{color:#71899a;font-size:11px}
 .public-profile-listings{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:360px){.profile-listing-grid,.public-profile-listings{grid-template-columns:1fr}.profile-listing-media{aspect-ratio:16/9}}
+
+
+/* Responsive layout stage: phones, tablets, laptops and wide browsers */
+:root{--got-ink:#153247;--got-muted:#405f75;--got-line:#d1e2ed;--got-blue:#176fc0;--got-green:#16834f}
+html,body,#root{min-height:100%;width:100%;max-width:100%}
+body{overflow-x:hidden}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #70b8e7;outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.62}
+img,video{max-width:100%}
+.top{width:100%}
+.brandline,.choices,.search{max-width:1120px}
+main{width:100%;max-width:1120px;margin-inline:auto}
+.feed{width:100%;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.post{min-width:0;width:100%;cursor:pointer}
+.post-info h2,.post-info p,.place{overflow-wrap:anywhere}
+.post-info p{white-space:pre-wrap}
+.photo{width:100%;aspect-ratio:16/10;height:auto;max-height:360px}
+.photo img,.photo video{width:100%;height:100%;object-fit:cover}
+.bottom{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:620px;border:1px solid #dceaf4;border-bottom:0;border-radius:16px 16px 0 0;padding-left:clamp(12px,4vw,28px);padding-right:clamp(12px,4vw,28px);box-shadow:0 -5px 22px rgba(25,65,92,.08)}
+.bottom button:not(.add){min-width:72px;min-height:44px;font-size:11px}
+.bottom button svg{width:22px;height:22px}
+.add{width:52px;height:52px;min-width:52px;min-height:52px}
+.sheet{max-height:min(90dvh,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.form-label input,.form-label select,.form-label textarea{min-width:0;max-width:100%;min-height:46px}
+.form-label input[type=checkbox],.form-label input[type=radio]{min-width:20px;min-height:20px}
+.profile-page{width:100%}
+.profile-listing-grid,.public-profile-listings{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){
+ main{padding:28px 26px 42px}
+ .feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .post{height:100%;display:flex;flex-direction:column}
+ .post-info{flex:1}
+ .photo{aspect-ratio:4/3;max-height:none}
+ .explore-head h1,.profile h1{font-size:28px}
+ .bottom{max-width:520px}
+ .profile-listing-grid,.public-profile-listings{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:980px){
+ .top{padding:18px 28px 15px}
+ .brandline{margin-bottom:15px}
+ .choices{gap:16px}
+ .choice{padding:12px 15px;gap:6px}
+ .choice strong{font-size:17px}
+ .choice span{font-size:13px;line-height:1.45}
+ .search{height:48px}
+ main{padding:32px 32px 54px}
+ .feed{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ .post{border-radius:15px}
+ .photo{aspect-ratio:4/3}
+ .post-info h2{font-size:19px}
+ .post-info p{font-size:14px;line-height:1.55}
+ .bottom{bottom:16px;height:66px;padding:7px 20px;border:1px solid #dceaf4;border-radius:18px;background:rgba(255,255,255,.97)}
+ .app{padding-bottom:105px}
+ .profile-page{max-width:1000px;margin:0 auto}
+ .profile-listing-grid,.public-profile-listings{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .shade{align-items:center;padding:24px}
+ .sheet{border-radius:20px}
+}
+@media(min-width:1440px){
+ main,.brandline,.choices,.search{max-width:1280px}
+ .feed{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+ .photo{aspect-ratio:5/4}
+}
+@media(max-width:380px){
+ main{padding-left:12px;padding-right:12px}
+ .top{padding-left:12px;padding-right:12px}
+ .brandname,.brandname .word-give,.brandname .word-take{font-size:21px}
+ .tagline{font-size:8px;letter-spacing:.35px}
+ .choices{gap:8px}
+ .choice{padding:8px 7px}
+ .choice span{font-size:11px}
+ .bottom{padding-left:8px;padding-right:8px}
+ .bottom button:not(.add){min-width:64px}
+ .post{padding:7px}
+ .post-info h2{font-size:18px}
+ .post-info p{font-size:14px}
+}
+@media(hover:hover) and (pointer:fine){
+ .post{transition:box-shadow .18s ease,transform .18s ease}
+ .post:hover{box-shadow:0 10px 28px rgba(34,77,105,.14);transform:translateY(-2px)}
+ .post-controls button:hover,.owner-menu-wrap>button:hover{background:#eef6fb}
+ .profile-listing-card:hover{box-shadow:0 8px 20px rgba(34,77,105,.12)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .bottom{height:58px;padding-top:4px;padding-bottom:4px}
+ .app{padding-bottom:70px}
+ .sheet{max-height:calc(100dvh - 16px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .post{transition:none}
+}
