@@ -341,3 +341,101 @@ main{width:100%;max-width:1120px;margin-inline:auto}
  .search-wrap .search{min-height:40px;height:40px}
  .explore-head{margin-top:11px}
 }
+
+
+/* Focused feed refinement: tappable GIVE/TAKE controls and floating posts */
+.choices .choice{
+  min-height:42px;
+  padding:8px 14px;
+  align-items:center;
+  justify-content:center;
+  border:1.5px solid transparent;
+  border-radius:10px;
+  box-shadow:0 1px 3px rgba(25,65,92,.06);
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.choices .choice.give{
+  background:#f1faf4;
+  border-color:#b9dec8;
+}
+.choices .choice.give strong{color:#187b4d}
+.choices .choice.take{
+  background:#f1f7ff;
+  border-color:#bfd8ef;
+}
+.choices .choice.take strong{color:#1767ad}
+.choices .choice.chosen.give{
+  background:#218653;
+  border-color:#218653;
+  box-shadow:0 3px 9px rgba(33,134,83,.2);
+}
+.choices .choice.chosen.give strong{color:#fff}
+.choices .choice.chosen.take{
+  background:#2178bd;
+  border-color:#2178bd;
+  box-shadow:0 3px 9px rgba(33,120,189,.2);
+}
+.choices .choice.chosen.take strong{color:#fff}
+.choices .choice:active{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine){
+  .choices .choice:hover{box-shadow:0 3px 10px rgba(34,77,105,.13)}
+}
+.feed{gap:22px}
+.post{
+  width:100%;
+  min-width:0;
+  padding:0;
+  overflow:visible;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.post+.post{
+  padding-top:16px;
+  border-top:1px solid #d9e7ef;
+}
+.photo{
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  max-height:215px;
+  border-radius:12px;
+  overflow:hidden;
+}
+.photo img,.photo video,.photo .post-thumbnail{width:100%;height:100%;object-fit:cover}
+.post-info{padding:10px 0 5px}
+.post-info .category{margin-bottom:4px}
+.post-info h2{margin:0 0 4px}
+.post-info p{
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+  margin:0 0 7px;
+  line-height:1.45;
+}
+.post-controls{
+  padding:5px 0 0;
+  border-top:0;
+}
+.post-controls>button,.owner-menu-wrap>button{
+  min-height:34px;
+  padding:6px 8px;
+}
+@media(max-width:420px){
+  .choices .choice{min-height:40px;padding:7px 10px}
+  .feed{gap:18px}
+  .post+.post{padding-top:14px}
+  .photo{max-height:190px}
+  .post-info{padding-top:8px}
+  .post-info h2{font-size:18px}
+  .post-info p{font-size:14px;line-height:1.4;-webkit-line-clamp:2}
+  .post-controls{padding-top:3px}
+}
+@media(min-width:640px){
+  .feed{gap:22px}
+  .post{height:auto;display:block}
+  .post-info{flex:initial}
+  .photo{aspect-ratio:16/9;max-height:260px}
+}
