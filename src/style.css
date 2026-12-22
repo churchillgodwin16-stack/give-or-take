@@ -758,3 +758,8 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .auth-register-sheet{width:min(100%,470px)!important;max-height:min(88dvh,780px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .auth-switch-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 12px!important;color:#58758a!important;font-size:12px!important}
 .auth-switch-top .back-chat{border:0;background:transparent;padding:2px 3px;color:#176fc0;font-size:12px;font-weight:900;text-decoration:underline}
+
+.ac-pending-panel{border:1px solid #d8e9f3;background:#f4f9fc}
+.ac-pending-panel h2{display:flex;align-items:center;gap:8px;color:#2d6689}
+.ac-pending-panel h2 svg{width:18px;height:18px;flex:none}
+.ac-pending-panel p{font-size:12px;line-height:1.55;color:#567286}
