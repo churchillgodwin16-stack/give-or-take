@@ -99,7 +99,7 @@ function PremiumPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|null;
     </div>
     {subscription?.status==='pending_payment'&&settings?.payment_collection_enabled&&<div className="ac-panel">
       <h2><Banknote/> Pay Linkshop for Area Connect</h2>
-      <p>Transfer the exact amount to the business account below. Area Connect will review your transfer before activating Premium.</p>
+      <p>Area Connect is operated by Linkshop. Transfer the exact amount to the Linkshop account shown below; your bank may display Linkshop as the recipient. Area Connect will review the transfer before activating Premium.</p>
       <div className="ac-account-details"><small>{settings.provider_name} · {settings.bank_name}</small><b>{settings.account_name}</b><strong>{settings.account_number}</strong><p>{settings.payment_instructions}</p></div>
       <form className="ac-form" onSubmit={submitTransfer}>
         <label>Account holder / sender name<input required value={sender} onChange={e=>setSender(e.target.value)} placeholder="Name used for the transfer"/></label>
@@ -286,7 +286,7 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
     {tab==='account'&&<div className="ac-panel"><h2>Linkshop business account for Area Connect</h2><p>Use your existing Linkshop business account to receive Area Connect subscription payments. The bank recipient must match the official Linkshop account name. Members will see that they are paying Linkshop for an Area Connect service. You confirm each transfer here. No payment gateway is connected.</p><form className="ac-form" onSubmit={saveAccount}>
       <label>Account provider<select value={settings.provider_name||'OPay'} onChange={e=>setSettings({...settings,provider_name:e.target.value})}><option value="OPay">OPay</option><option value="MoneyPoint">MoneyPoint</option></select></label>
       <label>Bank name<input required value={settings.bank_name||''} onChange={e=>setSettings({...settings,bank_name:e.target.value})} placeholder="Bank / provider name"/></label>
-      <label>Account name<input required value={settings.account_name||''} onChange={e=>setSettings({...settings,account_name:e.target.value})} placeholder="Exact Linkshop account holder name"/></label>
+      <label>Exact Linkshop account holder name<input required value={settings.account_name||''} onChange={e=>setSettings({...settings,account_name:e.target.value})} placeholder="Exact Linkshop account holder name"/></label>
       <label>Account number<input required inputMode="numeric" maxLength={10} value={settings.account_number||''} onChange={e=>setSettings({...settings,account_number:e.target.value.replace(/\D/g,'')})} placeholder="10-digit account number"/></label>
       <label>Payment instructions<textarea rows={3} value={settings.payment_instructions||''} onChange={e=>setSettings({...settings,payment_instructions:e.target.value})} placeholder="Instructions shown to members"/></label>
       <label className="ac-toggle"><input type="checkbox" checked={!!settings.payment_collection_enabled} onChange={e=>setSettings({...settings,payment_collection_enabled:e.target.checked})}/> Enable direct payments for members</label>
