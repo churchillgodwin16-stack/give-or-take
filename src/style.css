@@ -752,3 +752,9 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .area-brandname{font-size:22px!important;line-height:1.05;letter-spacing:-.65px;color:#173e59;font-weight:900;white-space:nowrap}
 .brand{gap:9px!important}
 @media(max-width:380px){.area-brandname{font-size:19px!important}.area-logo{width:47px;height:44px}.area-logo svg{width:43px;height:43px}}
+
+/* Keep authentication sheets above the fixed Explore / Create / Profile navigation. */
+.auth-shade{z-index:2300!important;align-items:center!important;padding: max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))!important}
+.auth-register-sheet{width:min(100%,470px)!important;max-height:min(88dvh,780px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.auth-switch-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 12px!important;color:#58758a!important;font-size:12px!important}
+.auth-switch-top .back-chat{border:0;background:transparent;padding:2px 3px;color:#176fc0;font-size:12px;font-weight:900;text-decoration:underline}
