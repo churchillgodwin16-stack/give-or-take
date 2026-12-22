@@ -79,6 +79,7 @@ function PremiumPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|null;
   }
   return <section className="ac-page">
     <PageHead eyebrow="MEMBERSHIP" title="Area Connect Premium" description="Let Area Connect help more people discover your professional services, while you continue using all normal community features." onBack={onBack}/>
+    <div className="ac-free-summary"><b>Free membership · ₦0</b><small>Normal posts, GIVE, TAKE, your profile, Explore and community connections remain available without a subscription.</small></div>
     <div className="ac-plan-card">
       <div className="ac-plan-top"><span className="ac-crown"><Crown size={22}/></span><span className="ac-pill">Professional visibility</span></div>
       <h2>Be seen by more people.</h2><p>Area Connect prepares and schedules professional promotional posts using information you approve.</p>
