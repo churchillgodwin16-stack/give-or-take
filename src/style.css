@@ -157,3 +157,5 @@ body,#root,.app{width:100%;max-width:100%;overflow-x:clip}
 .camera-sheet>p{font-size:13px;color:#5b7487;line-height:1.5}
 .camera-sheet video{display:block;width:100%;max-height:58vh;aspect-ratio:3/4;object-fit:cover;transform:scaleX(-1);background:#132b3b;border-radius:16px;margin:14px auto}
 .camera-cancel{margin-top:10px;border:0;background:transparent;color:#58748a;padding:10px 18px;font-weight:700}
+
+.selfie-note{font-size:12px;line-height:1.5;color:#648096;background:#f1f7fb;padding:10px 12px;border-radius:10px}
