@@ -7,7 +7,7 @@ type Mode = 'premium' | 'verification' | 'visibility' | 'owner';
 type Props = { mode: Mode; user: User | null; profile: any; isOwner: boolean; onBack: () => void; onNeedLogin: () => void; onNotice: (message: string) => void };
 const money = (n: number) => '₦' + Number(n || 0).toLocaleString('en-NG');
 const dateLabel = (v?: string | null) => v ? new Date(v).toLocaleDateString('en-NG', {day:'numeric',month:'short',year:'numeric'}) : '—';
-const statusLabel = (s: string) => s.replaceAll('_',' ').replace(/\b\w/g, x => x.toUpperCase());
+const statusLabel = (s: string) => s.replace(/_/g,' ').replace(/\b\w/g, (x: string) => x.toUpperCase());
 
 export default function AccountServices({ mode, user, profile, isOwner, onBack, onNeedLogin, onNotice }: Props) {
   if (mode === 'owner') return <OwnerDashboard user={user} isOwner={isOwner} onBack={onBack} onNotice={onNotice}/>;
