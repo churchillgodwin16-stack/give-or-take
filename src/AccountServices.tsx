@@ -7,7 +7,7 @@ type Mode = 'premium' | 'verification' | 'visibility' | 'owner';
 type Props = { mode: Mode; user: User | null; profile: any; isOwner: boolean; onBack: () => void; onNeedLogin: () => void; onNotice: (message: string) => void };
 const money = (n: number) => '₦' + Number(n || 0).toLocaleString('en-NG');
 const dateLabel = (v?: string | null) => v ? new Date(v).toLocaleDateString('en-NG', {day:'numeric',month:'short',year:'numeric'}) : '—';
-const statusLabel = (s: string) => s.replaceAll('_',' ').replace(/\\b\\w/g, x => x.toUpperCase());
+const statusLabel = (s: string) => s.replaceAll('_',' ').replace(/\b\w/g, x => x.toUpperCase());
 
 export default function AccountServices({ mode, user, profile, isOwner, onBack, onNeedLogin, onNotice }: Props) {
   if (mode === 'owner') return <OwnerDashboard user={user} isOwner={isOwner} onBack={onBack} onNotice={onNotice}/>;
@@ -29,7 +29,7 @@ function PremiumPage({user,profile,onBack,onNeedLogin,onNotice}:{user:User|null;
   const [period,setPeriod]=useState<'monthly'|'annual'>('monthly');
   const [sender,setSender]=useState(''),[reference,setReference]=useState(''),[note,setNote]=useState(''),[proof,setProof]=useState<File|null>(null);
   const [busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
-  const amount=period==='annual'?plan.annual_price_ngn:plan.monthly_price_ngn;
+  const amount=subscription?.status==='pending_payment'?subscription.amount_ngn:(period==='annual'?plan.annual_price_ngn:plan.monthly_price_ngn);
   async function load(){
     setLoading(true);
     const [p,s]=await Promise.all([
@@ -214,19 +214,20 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
   const [tab,setTab]=useState<'overview'|'payments'|'verification'|'plans'|'account'>('overview');
   const [settings,setSettings]=useState<any>({provider_name:'OPay',bank_name:'',account_name:'',account_number:'',payment_instructions:'',payment_collection_enabled:false});
   const [monthly,setMonthly]=useState('2500'),[annual,setAnnual]=useState('25000');
-  const [payments,setPayments]=useState<any[]>([]),[apps,setApps]=useState<any[]>([]),[subs,setSubs]=useState<any[]>([]);
+  const [payments,setPayments]=useState<any[]>([]),[apps,setApps]=useState<any[]>([]),[subs,setSubs]=useState<any[]>([]),[documents,setDocuments]=useState<any[]>([]);
   const [counts,setCounts]=useState({members:0,active:0,pending:0,verified:0}),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
   async function load(){
     if(!user||!isOwner){setLoading(false);return;}setLoading(true);
-    const [s,p,a,pl,sub,verified]=await Promise.all([
+    const [s,p,a,pl,sub,verified,docs]=await Promise.all([
       supabase.from('platform_payment_settings').select('*').eq('singleton',true).maybeSingle(),
       supabase.from('payment_records').select('*').order('submitted_at',{ascending:false}).limit(50),
       supabase.from('verification_applications').select('*').order('submitted_at',{ascending:false}).limit(50),
       supabase.from('membership_plans').select('*').eq('plan_code','premium').maybeSingle(),
       supabase.from('subscriptions').select('*').order('created_at',{ascending:false}).limit(100),
-      supabase.from('verified_members').select('user_id',{count:'exact',head:true})
+      supabase.from('verified_members').select('user_id',{count:'exact',head:true}),
+      supabase.from('verification_documents').select('*').order('uploaded_at',{ascending:false})
     ]);
-    if(s.data)setSettings(s.data);setPayments(p.data||[]);setApps(a.data||[]);setSubs(sub.data||[]);
+    if(s.data)setSettings(s.data);setPayments(p.data||[]);setApps(a.data||[]);setSubs(sub.data||[]);setDocuments(docs.data||[]);
     if(pl.data){setMonthly(String(pl.data.monthly_price_ngn));setAnnual(String(pl.data.annual_price_ngn));}
     const [membersCount,activeCount,pendingCount]=await Promise.all([
       supabase.from('got_profiles').select('user_id',{count:'exact',head:true}),
@@ -240,7 +241,7 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
   async function saveAccount(e:FormEvent){
     e.preventDefault();if(!user)return;
     const enabled=!!settings.payment_collection_enabled;
-    if(enabled&&(!settings.provider_name||!settings.bank_name?.trim()||!settings.account_name?.trim()||!/^\\d{10}$/.test(settings.account_number||''))){
+    if(enabled&&(!settings.provider_name||!settings.bank_name?.trim()||!settings.account_name?.trim()||!/^\d{10}$/.test(settings.account_number||''))){
       onNotice('Enter the provider, bank name, account name and valid 10-digit account number before enabling payments.');return;
     }
     setBusy(true);
@@ -266,22 +267,25 @@ function OwnerDashboard({user,isOwner,onBack,onNotice}:{user:User|null;isOwner:b
     const {data,error}=await supabase.storage.from('area-connect-payment-proofs').createSignedUrl(path,60);
     if(error)onNotice(error.message);else if(data?.signedUrl)window.open(data.signedUrl,'_blank','noopener,noreferrer');
   }
+  async function openEvidence(path:string){const {data,error}=await supabase.storage.from('area-connect-verification-private').createSignedUrl(path,60);if(error)onNotice(error.message);else if(data?.signedUrl)window.open(data.signedUrl,'_blank','noopener,noreferrer');}
+  async function setSubscriptionStatus(id:string,status:'cancelled'|'expired'){setBusy(true);const {error}=await supabase.from('subscriptions').update({status,updated_at:new Date().toISOString()}).eq('id',id);setBusy(false);if(error)onNotice(error.message);else{onNotice('Subscription status updated.');await load();}}
   if(!user)return <section className="ac-page"><PageHead eyebrow="OWNER ACCESS" title="Owner dashboard" description="Private platform management." onBack={onBack}/><LoginPrompt onNeedLogin={()=>onNotice('Sign in with the registered owner email to continue.')}/></section>;
   if(!isOwner)return <section className="ac-page"><PageHead eyebrow="RESTRICTED AREA" title="Owner dashboard" description="This area is available only to the authorized Area Connect owner account." onBack={onBack}/><div className="ac-panel"><LockKeyhole/><h2>Owner access only</h2><p>Sign in using the verified email authorized for platform ownership. No other member can open this dashboard.</p></div></section>;
   return <section className="ac-page ac-owner-page">
     <PageHead eyebrow="RAKUNET · AREA CONNECT" title="Owner dashboard" description="Manage membership, direct payments, verification and professional visibility." onBack={onBack}/>
-    <div className="ac-owner-tabs">{(['overview','payments','verification','plans','account'] as const).map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t==='account'?'Business account':statusLabel(t)}</button>)}</div>
+    <div className="ac-owner-tabs">{(['overview','payments','subscriptions','verification','plans','account'] as const).map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t==='account'?'Business account':statusLabel(t)}</button>)}</div>
     {tab==='overview'&&<><div className="ac-stats-grid ac-admin-stats">
       <div><BriefcaseBusiness/><b>{counts.members}</b><small>Members</small></div><div><Crown/><b>{counts.active}</b><small>Active Premium</small></div><div><Banknote/><b>{counts.pending}</b><small>Payments to review</small></div><div><BadgeCheck/><b>{counts.verified}</b><small>Verified members</small></div>
     </div><div className="ac-panel"><h2>Needs your attention</h2><div className="ac-list-row"><span>Pending payment confirmations</span><b>{counts.pending}</b></div><div className="ac-list-row"><span>Verification applications awaiting review</span><b>{apps.filter(a=>['pending','under_review','needs_information'].includes(a.status)).length}</b></div><div className="ac-list-row"><span>Payment collection</span><span className={'ac-status '+(settings.payment_collection_enabled?'active':'pending')}>{settings.payment_collection_enabled?'Enabled':'Disabled'}</span></div></div></>}
     {tab==='payments'&&<div className="ac-panel"><h2>Payment review</h2>{payments.length?payments.map(p=><div className="ac-admin-item" key={p.id}><div><b>{money(p.amount_ngn)} · {p.sender_name}</b><small>{p.transfer_reference||'No reference'} · {dateLabel(p.submitted_at)}</small><small>Member ID: {p.user_id}</small></div><span className={'ac-status '+p.status}>{statusLabel(p.status)}</span>{p.proof_storage_path&&<button className="ac-small-button" onClick={()=>openProof(p.proof_storage_path)}><FileImage size={14}/> View receipt</button>}{p.status==='pending_review'&&<div className="ac-admin-actions"><button disabled={busy} onClick={()=>reviewPayment(p.id,'confirmed')}>Confirm payment</button><button disabled={busy} onClick={()=>reviewPayment(p.id,'rejected')}>Reject</button></div>}</div>):<p className="ac-muted">No payment submissions yet.</p>}</div>}
-    {tab==='verification'&&<div className="ac-panel"><h2>Verification applications</h2>{apps.length?apps.map(a=><div className="ac-admin-item" key={a.id}><div><b>{statusLabel(a.verification_type)} · {a.legal_name}</b><small>{a.public_business_name||'Individual applicant'} · {dateLabel(a.submitted_at)}</small><small>Member ID: {a.user_id}</small></div><span className={'ac-status '+a.status}>{statusLabel(a.status)}</span>{a.status==='pending'||a.status==='under_review'||a.status==='needs_information'?<div className="ac-admin-actions"><button disabled={busy} onClick={()=>reviewVerification(a.id,'approved')}>Approve & badge</button><button disabled={busy} onClick={()=>reviewVerification(a.id,'needs_information')}>Request info</button><button disabled={busy} onClick={()=>reviewVerification(a.id,'rejected')}>Reject</button></div>:null}</div>):<p className="ac-muted">No verification applications yet.</p>}</div>}
+    {tab==='subscriptions'&&<div className="ac-panel"><h2>Member subscriptions</h2>{subs.length?subs.map(s=><div className="ac-admin-item" key={s.id}><div><b>{s.plan_code.toUpperCase()} · {s.billing_period} · {money(s.amount_ngn)}</b><small>{dateLabel(s.created_at)} · Member ID: {s.user_id}</small><small>{s.starts_at?'Started '+dateLabel(s.starts_at):'Not activated'}{s.ends_at?' · Ends '+dateLabel(s.ends_at):''}</small></div><span className={'ac-status '+s.status}>{statusLabel(s.status)}</span>{s.status==='active'&&<div className="ac-admin-actions"><button disabled={busy} onClick={()=>setSubscriptionStatus(s.id,'expired')}>End subscription</button><button disabled={busy} onClick={()=>setSubscriptionStatus(s.id,'cancelled')}>Cancel now</button></div>}</div>):<p className="ac-muted">No subscription records yet.</p>}</div>}
+    {tab==='verification'&&<div className="ac-panel"><h2>Verification applications</h2>{apps.length?apps.map(a=><div className="ac-admin-item" key={a.id}><div><b>{statusLabel(a.verification_type)} · {a.legal_name}</b><small>{a.public_business_name||'Individual applicant'} · {dateLabel(a.submitted_at)}</small><small>Member ID: {a.user_id}</small></div><span className={'ac-status '+a.status}>{statusLabel(a.status)}</span>{documents.filter(d=>d.application_id===a.id).map(d=><button className="ac-small-button" key={d.id} onClick={()=>openEvidence(d.storage_path)}><FileImage size={14}/> View evidence</button>)}{a.status==='pending'||a.status==='under_review'||a.status==='needs_information'?<div className="ac-admin-actions"><button disabled={busy} onClick={()=>reviewVerification(a.id,'approved')}>Approve & badge</button><button disabled={busy} onClick={()=>reviewVerification(a.id,'needs_information')}>Request info</button><button disabled={busy} onClick={()=>reviewVerification(a.id,'rejected')}>Reject</button></div>:null}</div>):<p className="ac-muted">No verification applications yet.</p>}</div>}
     {tab==='plans'&&<div className="ac-panel"><h2>Premium plan settings</h2><p>Initial agreed package: eight promotional posts each month. Changes here affect future subscription requests.</p><form className="ac-form" onSubmit={savePrices}><label>Monthly price (₦)<input type="number" min="0" step="100" required value={monthly} onChange={e=>setMonthly(e.target.value)}/></label><label>Annual price (₦)<input type="number" min="0" step="100" required value={annual} onChange={e=>setAnnual(e.target.value)}/></label><div className="ac-fixed-benefit"><CalendarDays/> 8 professional promotional posts per month</div><button className="ac-primary" disabled={busy}>Save Premium prices</button></form></div>}
     {tab==='account'&&<div className="ac-panel"><h2>Area Connect business account</h2><p>Use the dedicated Area Connect account opened with its CAC documents. Members transfer directly to this account; you confirm each payment here. No payment gateway is connected.</p><form className="ac-form" onSubmit={saveAccount}>
       <label>Account provider<select value={settings.provider_name||'OPay'} onChange={e=>setSettings({...settings,provider_name:e.target.value})}><option value="OPay">OPay</option><option value="MoneyPoint">MoneyPoint</option></select></label>
       <label>Bank name<input required value={settings.bank_name||''} onChange={e=>setSettings({...settings,bank_name:e.target.value})} placeholder="Bank / provider name"/></label>
       <label>Account name<input required value={settings.account_name||''} onChange={e=>setSettings({...settings,account_name:e.target.value})} placeholder="Area Connect business account name"/></label>
-      <label>Account number<input required inputMode="numeric" maxLength={10} value={settings.account_number||''} onChange={e=>setSettings({...settings,account_number:e.target.value.replace(/\\D/g,'')})} placeholder="10-digit account number"/></label>
+      <label>Account number<input required inputMode="numeric" maxLength={10} value={settings.account_number||''} onChange={e=>setSettings({...settings,account_number:e.target.value.replace(/\D/g,'')})} placeholder="10-digit account number"/></label>
       <label>Payment instructions<textarea rows={3} value={settings.payment_instructions||''} onChange={e=>setSettings({...settings,payment_instructions:e.target.value})} placeholder="Instructions shown to members"/></label>
       <label className="ac-toggle"><input type="checkbox" checked={!!settings.payment_collection_enabled} onChange={e=>setSettings({...settings,payment_collection_enabled:e.target.checked})}/> Enable direct payments for members</label>
       <p className="ac-muted">Keep this off until the business account is opened and tested. Enabling it makes the account details visible to members in the Premium payment screen.</p>
