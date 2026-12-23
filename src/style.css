@@ -716,3 +716,28 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .ac-pending-panel h2{display:flex;align-items:center;gap:8px;color:#2d6689}
 .ac-pending-panel h2 svg{width:18px;height:18px;flex:none}
 .ac-pending-panel p{font-size:12px;line-height:1.55;color:#567286}
+
+/* Final guard: profile photos are avatars only, never full-size profile images. */
+.profile-page .profile-topline{display:flex;align-items:center;gap:14px;width:100%;min-width:0}
+.profile-page .profile-topline .profile-avatar-upload,
+.profile-page .profile-topline label.profile-avatar-upload.avatar{
+  display:flex!important;
+  width:64px!important;height:64px!important;
+  min-width:64px!important;min-height:64px!important;
+  max-width:64px!important;max-height:64px!important;
+  flex:0 0 64px!important;
+  overflow:hidden!important;border-radius:50%!important;
+}
+.profile-page .profile-topline .profile-avatar-upload img{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:cover!important;border-radius:50%!important;
+}
+.profile-page .profile-heading{flex:1;min-width:0}
+.public-profile-head>img,.member-result-head>img{
+  display:block!important;width:48px!important;height:48px!important;
+  min-width:48px!important;min-height:48px!important;
+  max-width:48px!important;max-height:48px!important;
+  flex:0 0 48px!important;object-fit:cover!important;border-radius:50%!important;
+}
