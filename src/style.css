@@ -800,3 +800,17 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .post-photo-grid.has-multiple[data-photo-count="3"] .post-photo-tile:nth-child(3){grid-column:2!important;grid-row:2!important}
 .post-photo-grid .photo-count-indicator{position:absolute!important;z-index:5!important;right:9px!important;top:9px!important;padding:6px 10px!important;border-radius:18px!important;background:rgba(10,30,45,.88)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;line-height:1.2!important;pointer-events:none!important}
 .post-photo-grid .post-photo-tile img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important}
+
+
+/* My Town selector: use the full available phone screen so saved towns are easy to browse. */
+@media(max-width:700px){
+  .shade:has(> .town-sheet){align-items:stretch!important;padding:0!important;overflow:hidden!important}
+  .shade:has(> .town-sheet)>.town-sheet{
+    width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;
+    border-radius:0!important;padding:calc(30px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  }
+  .town-sheet .town-result{min-height:48px;font-size:14px;padding:13px 14px;margin:7px 0}
+  .town-sheet h3{font-size:12px;margin:22px 0 9px}
+  .town-sheet .town-search{height:50px}
+}
