@@ -818,7 +818,7 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 
 /* Restore the centered circular play control on video thumbnails only. */
 .post-photo-grid .post-photo-tile .video-play-mark{
-  position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;inset:auto!important;
+  position:absolute!important;inset:50% auto auto 50%!important;
   transform:translate(-50%,-50%)!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
   border-radius:50%!important;display:grid!important;place-items:center!important;padding-left:3px!important;
   background:rgba(12,30,43,.72)!important;border:2px solid rgba(255,255,255,.96)!important;
