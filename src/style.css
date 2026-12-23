@@ -147,8 +147,8 @@ body,#root,.app{width:100%;max-width:100%;overflow-x:clip}
 
 .top-avatar{width:39px;height:39px;flex:none;border:1px solid #d9eaf6;background:#fff;color:#2479b7;border-radius:50%;display:grid;place-items:center;overflow:hidden;padding:0}
 .top-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-avatar-upload{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden;padding:0;border:2px solid #cfe3f1;background:#fff;color:#2777a8;cursor:pointer}
-.profile-avatar-upload img{width:100%;height:100%;object-fit:cover}
+.profile-avatar-upload{width:76px;height:76px;min-width:76px;min-height:76px;max-width:76px;max-height:76px;flex:0 0 76px;border-radius:50%;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden;padding:0;border:2px solid #cfe3f1;background:#fff;color:#2777a8;cursor:pointer}
+.profile-avatar-upload img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:50%;}
 .profile-avatar-upload small{font-size:9px;font-weight:700}
 .profile-avatar-upload input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .profile-topline .profile-avatar-upload{width:76px;height:76px;flex:none}
