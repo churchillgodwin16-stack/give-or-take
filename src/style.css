@@ -758,3 +758,8 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 
 /* Keep the signed-in member photo in the bottom navigation the same small circular size as the original profile icon. */
 .bottom .bottom-profile-photo{display:block;width:22px;height:22px;min-width:22px;min-height:22px;max-width:22px;max-height:22px;flex:0 0 22px;object-fit:cover;border-radius:50%;overflow:hidden}
+
+/* Individual remove control for each selected listing photo or video. */
+.media-preview{position:relative}
+.media-preview-remove{position:absolute;z-index:2;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(20,28,38,.88);color:#fff;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.media-preview-remove:focus-visible{outline:2px solid #fff;outline-offset:2px}
