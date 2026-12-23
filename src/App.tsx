@@ -45,15 +45,16 @@ export default function App(){
   const scored=candidates.map(p=>{
     const stamp=Date.parse(p.created_at||'');
     const ageDays=Number.isFinite(stamp)?Math.max(0,(now-stamp)/86400000):3650;
-    // Fresh posts lead, while older genuine posts gradually lose priority rather than disappearing.
     const freshness=70*Math.exp(-ageDays/21);
     const local=homeTown&&String(p.town||'').trim().toLowerCase()===homeTown?12:0;
     const realPost=p.owner_user_id?8:0;
     return {post:p,base:freshness+local+realPost,stamp:Number.isFinite(stamp)?stamp:0};
   }).sort((a,b)=>b.base-a.base||b.stamp-a.stamp);
-  // Greedy re-ranking keeps owners and categories from monopolising consecutive places.
-  const result:Listing[]=[];
-  const remaining=[...scored];
+  // Keep the signed-in member's own posts in a stable, newest-first section at the top of Explore.
+  const ownPosts=scored.filter(x=>!!session?.user?.id&&x.post.owner_user_id===session.user.id).sort((a,b)=>b.stamp-a.stamp);
+  const ownIds=new Set(ownPosts.map(x=>x.post.id));
+  const result:Listing[]=ownPosts.map(x=>x.post);
+  const remaining=scored.filter(x=>!ownIds.has(x.post.id));
   const ownerShown=new Map<string,number>();
   const categoryShown=new Map<string,number>();
   let lastCategory='',lastType='';
@@ -76,7 +77,7 @@ export default function App(){
     lastCategory=chosen.category;lastType=chosen.listing_type;
   }
   return result;
-},[items,mode,tab,selectedTown,profile?.town,town]);
+},[items,mode,tab,selectedTown,profile?.town,town,session?.user?.id]);
   const searchTerms=useMemo(()=>{const base=['POP installer','POP ceiling installer','plasterer','electrician','plumber','carpenter','painter','tiler','welder','bricklayer','mason','roofer','AC technician','refrigerator repairer','generator mechanic','solar installer','interior decorator','exterior decorator','cleaner','tailor','fashion designer','barber','hairdresser','mechanic','driver','security guard','cook','caterer','photographer','graphic designer','web developer','phone repairer','computer technician','farm worker','sales assistant','teacher','tutor','nurse','caregiver','accountant','lawyer','architect','engineer','jobs','apprenticeship','training','business partner',...categories.map(c=>c[1]),...roles,...memberProfiles.flatMap(p=>[...(p.roles||[]),p.offer_summary||''])];return [...new Set(base.filter(Boolean))];},[memberProfiles]);
  const suggestions=useMemo(()=>{const term=q.trim().toLowerCase();if(!term)return [];return searchTerms.filter(value=>value.toLowerCase().includes(term)||term.split(' ').some(word=>word.length>1&&value.toLowerCase().includes(word))).slice(0,7);},[q,searchTerms]);
  async function submitSearch(e?:FormEvent){if(e)e.preventDefault();setSearchFocused(false);setTab('explore');setMode('all');if(/\\b(nearest|near me|closest|nearby)\\b/i.test(q)){if(!navigator.geolocation){setNotice('Location is not available in this browser. You can still search by town.');return;}navigator.geolocation.getCurrentPosition(pos=>setSearchLocation({latitude:pos.coords.latitude,longitude:pos.coords.longitude}),()=>setNotice('Location permission was not granted. You can still search by town.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}}
@@ -114,7 +115,7 @@ export default function App(){
   const urls:string[]=[];const thumbnailUrls:string[]=[];
   for(const file of mediaFiles){const path=session.user.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:uploadError}=await supabase.storage.from('got-listing-media').upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;urls.push(supabase.storage.from('got-listing-media').getPublicUrl(path).data.publicUrl);if(file.type.startsWith('video/')){const thumb=mediaPreviews[mediaFiles.indexOf(file)]?.thumbnailBlob||null;if(thumb){const thumbPath=session.user.id+'/'+crypto.randomUUID()+'-video-thumbnail.jpg';const {error:thumbError}=await supabase.storage.from('got-listing-media').upload(thumbPath,thumb,{contentType:'image/jpeg',upsert:false});thumbnailUrls.push(thumbError?'':supabase.storage.from('got-listing-media').getPublicUrl(thumbPath).data.publicUrl);}else thumbnailUrls.push('');}else thumbnailUrls.push(supabase.storage.from('got-listing-media').getPublicUrl(path).data.publicUrl);}
   const {error}=await supabase.from('got_listings').insert({owner_user_id:session.user.id,listing_type:official?'give':kind,category:official?'official_updates':listingCategoryFromRole(profile?.roles?.[0]),title:(title.trim()||description.trim().slice(0,80)||(mediaFiles.some(f=>f.type.startsWith('video/'))?'Video post':'Photo post')),description:description.trim(),country:official?'Nigeria':(profile?.country||country),state_region:official?null:(profile?.state_region||state),admin_area:official?null:(profile?.admin_area||lga),town:official?'All Areas':(profile?.town||''),latitude:official?null:(profileLocation?.latitude??profile?.latitude??null),longitude:official?null:(profileLocation?.longitude??profile?.longitude??null),media_urls:urls,media_thumbnail_urls:thumbnailUrls,is_official:official});
-  if(error)throw error;setPublish(false);setTitle('');setDescription('');setMediaFiles([]);setMediaPreviews([]);setNotice(official?'Your official Area Connect announcement has been published to Explore.':'Your listing has been published.');void loadListings();
+  if(error)throw error;setPublish(false);setTitle('');setDescription('');setMediaFiles([]);setMediaPreviews([]);setTab('explore');setQ('');setMode('all');setNotice(official?'Your official Area Connect announcement has been published to Explore.':'Your listing has been published and is now at the top of your Explore feed.');void loadListings();
  }catch(err:any){setNotice(err.message||'Could not publish this listing.');}finally{setBusy(false);setUploadingMedia(false);}
 }
  async function sendSupportMessage(e:FormEvent){e.preventDefault();if(supportBody.trim().length<5)return;setSupportBusy(true);const {error}=await supabase.from('area_connect_support_messages').insert({sender_user_id:session?.user?.id||null,sender_name:supportName.trim(),sender_email:supportEmail.trim(),message:supportBody.trim()});setSupportBusy(false);if(error)setNotice('We could not send your message. Please try again.');else{setContactOpen(false);setSupportName('');setSupportEmail('');setSupportBody('');setNotice('Your message has been sent to Area Connect support. Thank you.');}}
