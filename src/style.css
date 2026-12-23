@@ -779,3 +779,11 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .post-photo-grid.has-multiple[data-photo-count="4"] .post-photo-tile{grid-row:auto;grid-column:auto}
 .post-photo-tile .video-play-mark{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#102b3c30}
 .photo-more-count{position:absolute;inset:0;display:grid;place-items:center;background:#102b3c9c;color:#fff;font-size:25px;font-weight:800}
+
+/* Keep every selected listing photo visible on the Explore card. */
+.post-photo-grid{height:clamp(165px,46vw,275px);aspect-ratio:auto;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+.post-photo-grid.has-multiple[data-photo-count="2"]{grid-template-rows:minmax(0,1fr)}
+.post-photo-grid.has-multiple[data-photo-count="2"] .post-photo-tile{grid-row:1}
+.post-photo-grid.has-multiple[data-photo-count="3"]{grid-template-rows:repeat(2,minmax(0,1fr))}
+.post-photo-grid.has-multiple[data-photo-count="4"]{grid-template-rows:repeat(2,minmax(0,1fr))}
+.photo-count-indicator{position:absolute;z-index:3;right:16px;top:16px;padding:6px 10px;border-radius:20px;background:rgba(14,35,50,.82);color:#fff;font-size:11px;font-weight:800;letter-spacing:.2px;box-shadow:0 2px 8px #0003;pointer-events:none}
