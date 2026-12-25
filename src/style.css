@@ -934,3 +934,18 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .app[data-theme="night"] .register-sheet .required{color:#6bd6a0}
 .app[data-theme="night"] .search-suggestions button:hover,.app[data-theme="night"] .notification-item:hover{background:#294357}
 @media(prefers-reduced-motion:no-preference){.app,.app .top,.app .bottom,.app .post,.app .sheet{transition:background-color .22s ease,border-color .22s ease,color .22s ease}}
+
+
+/* Night theme comment readability: give every comment and reply a dark surface with clear text. */
+.app[data-theme="night"] .post-comments{border-top-color:#30495d}
+.app[data-theme="night"] .comments-heading{color:#edf5fb}
+.app[data-theme="night"] .comments-heading span{color:#b5c7d5}
+.app[data-theme="night"] .comments-empty{color:#b5c7d5}
+.app[data-theme="night"] .comment-row>div{background:#20394c!important;border:1px solid #36546b}
+.app[data-theme="night"] .comment-row b{color:#f3f7fb!important}
+.app[data-theme="night"] .comment-row p{color:#e4edf5!important}
+.app[data-theme="night"] .comment-row small{color:#b3c7d6!important}
+.app[data-theme="night"] .comment-reply-row{border-left-color:#52718a}
+.app[data-theme="night"] .comment-reply-button{color:#91cfff!important}
+.app[data-theme="night"] .replying-indicator{background:#29465d;color:#e1edf6}
+.app[data-theme="night"] .replying-indicator button{color:#91cfff}
