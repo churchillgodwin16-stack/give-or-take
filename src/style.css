@@ -949,3 +949,34 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .app[data-theme="night"] .comment-reply-button{color:#91cfff!important}
 .app[data-theme="night"] .replying-indicator{background:#29465d;color:#e1edf6}
 .app[data-theme="night"] .replying-indicator button{color:#91cfff}
+
+
+/* Extend the calm Night Mode surfaces across member profiles and their listing cards. */
+.app[data-theme="night"] .profile-page,
+.app[data-theme="night"] .profile-listings-heading,
+.app[data-theme="night"] .profile-listings-heading h2,
+.app[data-theme="night"] .profile-listings-heading span{color:#e5eff7}
+.app[data-theme="night"] .profile-listing-card{background:#20394c!important;border-color:#36546b!important;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.app[data-theme="night"] .profile-listing-open{background:transparent!important;color:#f0f6fb!important}
+.app[data-theme="night"] .profile-listing-copy{background:#20394c!important}
+.app[data-theme="night"] .profile-listing-copy small{color:#9bcdf0!important}
+.app[data-theme="night"] .profile-listing-copy b{color:#f0f6fb!important}
+.app[data-theme="night"] .profile-listing-copy p{color:#d2e0eb!important}
+.app[data-theme="night"] .profile-listing-copy>span{color:#aec3d2!important}
+.app[data-theme="night"] .profile-listing-actions{background:#20394c!important}
+.app[data-theme="night"] .profile-listing-actions button{background:#29465d!important;border-color:#45647b!important;color:#c7e3f7!important}
+.app[data-theme="night"] .profile-empty{background:#20394c!important;border-color:#45647b!important;color:#d0e0ec!important}
+.app[data-theme="night"] .public-profile-sheet{background:#14283a!important;color:#eaf2f8!important}
+.app[data-theme="night"] .public-profile-head h2,
+.app[data-theme="night"] .public-profile-sheet h3{color:#edf5fb!important}
+.app[data-theme="night"] .public-profile-head small,
+.app[data-theme="night"] .public-profile-sheet h3 span{color:#b5c7d5!important}
+.app[data-theme="night"] .public-profile-bio,
+.app[data-theme="night"] .public-profile-contacts{background:#20394c!important;border-color:#36546b!important;color:#dce8f1!important}
+.app[data-theme="night"] .public-profile-contacts a span{color:#c5d8e6!important}
+.app[data-theme="night"] .ac-profile-services{background:#20394c!important;border-color:#36546b!important;color:#edf5fb!important}
+.app[data-theme="night"] .ac-profile-services-heading b,
+.app[data-theme="night"] .ac-profile-services button b{color:#f0f6fb!important}
+.app[data-theme="night"] .ac-profile-services-heading small,
+.app[data-theme="night"] .ac-profile-services button small{color:#b8ccda!important}
+.app[data-theme="night"] .ac-profile-services button{background:#29465d!important;border-color:#45647b!important;color:#dceaf4!important}
