@@ -871,3 +871,6 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .notification-empty{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;color:#7790a1;padding:18px}
 .notification-empty strong{color:#294a60;font-size:14px}
 .notification-empty span{max-width:250px;font-size:12px;line-height:1.5}
+
+/* Direct comment replies */
+.comment-thread{margin:0 0 12px}.comment-reply-row{margin-left:34px;padding-left:12px;border-left:2px solid #dbeafe}.comment-reply-button{display:inline-flex!important;margin-top:5px!important;padding:2px 0!important;background:transparent!important;color:#2563eb!important;font-size:12px!important;font-weight:700!important}.replying-indicator{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#eff6ff;border-radius:10px;color:#475569;font-size:12px}.replying-indicator button{margin-left:auto;border:0;background:transparent;color:#2563eb;font-weight:700}.comment-reply-row p{margin-bottom:3px}
