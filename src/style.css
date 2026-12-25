@@ -994,3 +994,6 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .app[data-theme="night"] .posting-guidance{background:#1b3448;border-color:#45647b;color:#d8e8f4}
 .app[data-theme="night"] .posting-guidance-heading{color:#edf7ff}
 .app[data-theme="night"] .posting-guidance-heading span{background:#294b64;color:#d8efff}
+
+/* Make the post composer file chooser visibly blue without changing its dimensions or layout. */
+.create-listing-sheet .form-label input[type=file]::file-selector-button{background:#1978c8;color:#fff;border-color:#1978c8}
