@@ -825,3 +825,28 @@ main{width:100%;max-width:1120px;margin-inline:auto}
   color:#fff!important;box-shadow:0 3px 14px rgba(0,0,0,.28)!important;pointer-events:none!important;
 }
 .post-photo-grid .post-photo-tile .video-play-mark svg{width:20px!important;height:20px!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))!important}
+
+
+/* Compact, calm post interactions: Like, Comment, Save and Share. */
+.post-controls{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:nowrap}
+.post-controls>button{min-width:0;flex:1;padding:8px 3px;gap:5px;font-size:11px;white-space:nowrap}
+.post-controls>button svg{width:15px;height:15px;flex:none}
+.post-controls>button.interaction-action{color:#58768b}
+.post-controls>button.interaction-active.like-active{color:#d94b62}
+.post-controls>button.interaction-active.saved-active{color:#1977b9}
+.post-controls .owner-menu-wrap{margin-left:0;flex:none}
+.post-comments{margin-top:17px;padding-top:15px;border-top:1px solid #e7eef3}
+.comments-heading{display:flex;align-items:center;gap:8px;color:#284b63;font-size:14px}
+.comments-heading span{font-size:11px;color:#7c94a4}
+.comments-empty{font-size:12px;color:#8196a5;margin:14px 0}
+.comment-row{display:flex;align-items:flex-start;gap:9px;margin:13px 0}
+.comment-row>img,.comment-avatar{width:30px;height:30px;flex:none;border-radius:50%;object-fit:cover;background:#edf5fa;display:grid;place-items:center;color:#66859b}
+.comment-row>div{min-width:0;flex:1;background:#f5f9fc;border-radius:11px;padding:9px 11px}
+.comment-row b{font-size:12px;color:#29485d}
+.comment-row p{font-size:13px;line-height:1.45;color:#38566b;margin:4px 0;overflow-wrap:anywhere}
+.comment-row small{font-size:10px;color:#8aa0ae}
+.comment-form{display:flex;align-items:center;gap:8px;margin-top:14px;padding:5px 6px 5px 12px;border:1px solid #dce9f2;border-radius:22px;background:#fff}
+.comment-form input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px;color:#28465b}
+.comment-form button{width:34px;height:34px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;background:#1978bd;color:#fff}
+.comment-form button:disabled{opacity:.45}
+@media(max-width:380px){.post-controls>button{font-size:10px;gap:3px}.post-controls>button svg{width:14px;height:14px}}
