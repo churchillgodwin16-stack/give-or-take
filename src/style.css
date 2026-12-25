@@ -929,7 +929,6 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .app[data-theme="night"] .comment-form{background:#132536;border-color:#3a5367}
 .app[data-theme="night"] .comment-form input{background:transparent;color:#edf4f9}
 .app[data-theme="night"] .replying-indicator{background:#20394c;color:#c7d8e5}
-.app[data-theme="night"] .profile-actions button:hover,.app[data-theme="night"] .sheet button:not(.close){color:inherit}
 .app[data-theme="night"] .location-fields{border-color:#30495d}
 .app[data-theme="night"] .location-intro{color:#a6cde7}
 .app[data-theme="night"] .register-sheet .required{color:#6bd6a0}
