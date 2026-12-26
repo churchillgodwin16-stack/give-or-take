@@ -1010,3 +1010,12 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .chat-media-hint{display:block;padding:4px 10px 0;color:#7890a3;font-size:10px}
 .send-row button:disabled{opacity:.55;cursor:not-allowed}
 .app[data-theme="night"] .chat-attach,.app[data-theme="night"] .chat-attachments-preview span{background:#263f52;color:#d9edfa}
+
+
+/* Chat attachment thumbnails before sending */
+.chat-attachments-preview{display:flex;gap:9px;flex-wrap:wrap;padding:10px}
+.chat-attachment-thumb{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;background:#e8f2f8;border:1px solid #d4e4ee;flex:0 0 78px}
+.chat-attachment-thumb img,.chat-attachment-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.chat-attachment-thumb>span{position:absolute;left:4px;bottom:4px;padding:2px 5px;border-radius:5px;background:#102638bb;color:white;font-size:9px}
+.chat-attachment-thumb>button{position:absolute;right:4px;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:#102638cc;color:white;display:grid;place-items:center;padding:0}
+.app[data-theme="night"] .chat-attachment-thumb{background:#263f52;border-color:#38566d}
