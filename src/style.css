@@ -409,7 +409,7 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .inbox-unread{min-width:21px;height:21px;padding:0 6px;border-radius:20px;background:#1978c8;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
 .chat-heading{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
 .chat-heading>div{min-width:0}
-.chat-heading h2{font-size:17px;margin:0 0 3px}
+.chat-heading h2{font-size:19px;font-weight:750;line-height:1.25;margin:0 0 4px}.chat-heading small{font-size:12px;font-weight:600;line-height:1.3;color:#68869a}
 .chat-heading small{font-size:11px;color:#7890a1}
 .chat-history{scroll-behavior:smooth}
 .chat-bubble{white-space:pre-wrap;overflow-wrap:anywhere}
