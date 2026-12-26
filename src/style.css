@@ -997,3 +997,16 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 
 /* Make the post composer file chooser visibly blue without changing its dimensions or layout. */
 .create-listing-sheet .form-label input[type=file]::file-selector-button{background:#1978c8;color:#fff;border-color:#1978c8}
+
+
+/* Private in-chat photo and video sharing */
+.chat-attach{display:flex;align-items:center;justify-content:center;flex:0 0 42px;height:42px;border-radius:12px;background:#e8f4fc;color:#1675b9;cursor:pointer}
+.chat-attach input{display:none}
+.chat-media-image,.chat-media-video{display:block;max-width:min(100%,280px);max-height:320px;border-radius:12px;object-fit:contain;margin:0 0 7px}
+.chat-media-video{width:280px;background:#111}
+.chat-attachments-preview{display:flex;gap:7px;flex-wrap:wrap;padding:8px 10px 0}
+.chat-attachments-preview span{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 9px;border-radius:10px;background:#edf5fb;color:#31546c;font-size:11px}
+.chat-attachments-preview span button{border:0;background:transparent;color:inherit;padding:2px;display:inline-flex}
+.chat-media-hint{display:block;padding:4px 10px 0;color:#7890a3;font-size:10px}
+.send-row button:disabled{opacity:.55;cursor:not-allowed}
+.app[data-theme="night"] .chat-attach,.app[data-theme="night"] .chat-attachments-preview span{background:#263f52;color:#d9edfa}
