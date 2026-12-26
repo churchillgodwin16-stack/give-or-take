@@ -1019,3 +1019,8 @@ main{width:100%;max-width:1120px;margin-inline:auto}
 .chat-attachment-thumb>span{position:absolute;left:4px;bottom:4px;padding:2px 5px;border-radius:5px;background:#102638bb;color:white;font-size:9px}
 .chat-attachment-thumb>button{position:absolute;right:4px;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:#102638cc;color:white;display:grid;place-items:center;padding:0}
 .app[data-theme="night"] .chat-attachment-thumb{background:#263f52;border-color:#38566d}
+
+/* Keep shared chat photos inside Area Connect's closable full-screen viewer. */
+.chat-photo-open{display:block;padding:0;border:0;background:transparent;text-align:left;cursor:zoom-in}
+.chat-photo-open .chat-media-image{cursor:zoom-in}
+.full-image-viewer{touch-action:pan-y}
